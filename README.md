@@ -206,7 +206,7 @@ O caminho de uma requisição é **Postman → Controller → BLL (Cad...) → D
 
 ---
 
-## 7. Conceitos de POO aplicados (para explicar ao professor)
+## 7. Conceitos de POO aplicados
 
 | Conceito | Onde aparece |
 |---|---|
