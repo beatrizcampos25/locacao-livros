@@ -1,0 +1,1489 @@
+{
+  "info": {
+    "name": "Locacao de Livros - IFSP",
+    "description": "API do trabalho de Locacao de Livros. O banco comeca VAZIO: rode a API e execute as requisicoes na ordem das pastas (1 a 5). O primeiro usuario cadastrado vira ADMIN. Nada vai no header: o id do usuario vai na URL (/usuarios/4 ou ?usuarioId=4). admin=1, operador=2, Maria=3, Joao=4.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Usuarios e Acesso (RF01-RF03)",
+      "item": [
+        {
+          "name": "Cadastrar 1o usuario: Administrador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "description": "RF01/RF03 - o PRIMEIRO usuario cadastrado vira ADMIN automaticamente. Rode este antes de tudo, com o banco vazio.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Administrador\",\n  \"email\": \"admin@biblioteca.com\",\n  \"senha\": \"admin123\",\n  \"telefone\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cadastrar: Operador Balcao",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "description": "Nasce como CLIENTE; o ADMIN promove a OPERADOR no passo seguinte.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Operador Balcao\",\n  \"email\": \"operador@biblioteca.com\",\n  \"senha\": \"operador123\",\n  \"telefone\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cadastrar: Maria Silva",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "description": "Nasce como CLIENTE.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@email.com\",\n  \"senha\": \"maria123\",\n  \"telefone\": \"15999990001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cadastrar: Joao Souza",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "description": "Nasce como CLIENTE.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Joao Souza\",\n  \"email\": \"joao@email.com\",\n  \"senha\": \"joao123\",\n  \"telefone\": \"15999990002\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login: Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "RF01 - e-mail e senha no Body. A resposta traz o 'id' do usuario, que vai na URL das proximas requisicoes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@biblioteca.com\",\n  \"senha\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login: Operador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "RF01 - e-mail e senha no Body. A resposta traz o 'id' do usuario, que vai na URL das proximas requisicoes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"operador@biblioteca.com\",\n  \"senha\": \"operador123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login: Maria",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "RF01 - e-mail e senha no Body. A resposta traz o 'id' do usuario, que vai na URL das proximas requisicoes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maria@email.com\",\n  \"senha\": \"maria123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login: Joao",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "RF01 - e-mail e senha no Body. A resposta traz o 'id' do usuario, que vai na URL das proximas requisicoes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"joao@email.com\",\n  \"senha\": \"joao123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[TESTE 401] Login com senha errada",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "RF01 - deve dar 401 'E-mail ou senha incorretos'",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maria@email.com\",\n  \"senha\": \"senhaerrada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Promover o Operador (id 2) a OPERADOR",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/2/permissao?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "2",
+                "permissao"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF03 - o ADMIN muda o perfil. Opcoes: CLIENTE, OPERADOR ou ADMIN",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perfil\": \"OPERADOR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Meu perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "4"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Atualizar perfil + endereco",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "4"
+              ]
+            },
+            "description": "RF02",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Joao Souza\",\n  \"telefone\": \"15999990002\",\n  \"rua\": \"Rua das Flores\",\n  \"numero\": \"100\",\n  \"cidade\": \"Boituva\",\n  \"estado\": \"SP\",\n  \"cep\": \"18550-000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Meu historico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/4/historico",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "4",
+                "historico"
+              ]
+            },
+            "description": "RF02",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF03",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[TESTE 403] Cliente tentando listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "RF03 - deve dar 403 Forbidden",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[TESTE 401] Requisicao sem usuarioId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "Sem ?usuarioId= na URL a API nao sabe quem e: deve dar 401",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Catalogo e Acervo (RF04-RF06)",
+      "item": [
+        {
+          "name": "[ADMIN] Cadastrar livro: Dom Casmurro",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF04 - cria o livro com 3 exemplar(es)",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"autor\": \"Machado de Assis\",\n  \"editora\": \"Principis\",\n  \"anoPublicacao\": 1899,\n  \"isbn\": \"9788594318602\",\n  \"sinopse\": \"Bentinho e Capitu.\",\n  \"capaUrl\": null,\n  \"categoria\": \"Romance\",\n  \"formato\": \"FISICO\",\n  \"quantidadeExemplares\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Cadastrar livro: O Hobbit",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF04 - cria o livro com 1 exemplar(es)",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"O Hobbit\",\n  \"autor\": \"J. R. R. Tolkien\",\n  \"editora\": \"HarperCollins\",\n  \"anoPublicacao\": 1937,\n  \"isbn\": \"9788595084742\",\n  \"sinopse\": \"A jornada de Bilbo Bolseiro.\",\n  \"capaUrl\": null,\n  \"categoria\": \"Fantasia\",\n  \"formato\": \"FISICO\",\n  \"quantidadeExemplares\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Cadastrar livro: Codigo Limpo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF04 - cria o livro com 2 exemplar(es)",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Codigo Limpo\",\n  \"autor\": \"Robert C. Martin\",\n  \"editora\": \"Alta Books\",\n  \"anoPublicacao\": 2008,\n  \"isbn\": \"9788576082675\",\n  \"sinopse\": \"Boas praticas de programacao.\",\n  \"capaUrl\": null,\n  \"categoria\": \"Tecnologia\",\n  \"formato\": \"DIGITAL\",\n  \"quantidadeExemplares\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[TESTE 403] Cliente tentando cadastrar livro",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "RF03 - cliente nao pode cadastrar livro: deve dar 403",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Livro Proibido\",\n  \"autor\": \"X\",\n  \"isbn\": \"0000000000\",\n  \"formato\": \"FISICO\",\n  \"quantidadeExemplares\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar catalogo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar por titulo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?titulo=hobbit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "titulo",
+                  "value": "hobbit"
+                }
+              ]
+            },
+            "description": "RF06",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Buscar por categoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?categoria=Romance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "Romance"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Detalhe do livro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "1"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Exemplares do livro (status)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/1/exemplares",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "1",
+                "exemplares"
+              ]
+            },
+            "description": "RF05",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Cadastrar livro: 1984",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF04",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"1984\",\n  \"autor\": \"George Orwell\",\n  \"editora\": \"Companhia das Letras\",\n  \"anoPublicacao\": 1949,\n  \"isbn\": \"9788535914849\",\n  \"sinopse\": \"Distopia sobre vigilancia.\",\n  \"capaUrl\": \"https://exemplo.com/capa1984.jpg\",\n  \"categoria\": \"Ficcao\",\n  \"formato\": \"FISICO\",\n  \"quantidadeExemplares\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Atualizar livro",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/1?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"autor\": \"Machado de Assis\",\n  \"editora\": \"Principis\",\n  \"anoPublicacao\": 1899,\n  \"isbn\": \"9788594318602\",\n  \"sinopse\": \"Bentinho, Capitu e a duvida.\",\n  \"capaUrl\": null,\n  \"categoria\": \"Romance\",\n  \"formato\": \"FISICO\",\n  \"quantidadeExemplares\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Adicionar exemplares",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/1/exemplares?quantidade=2&usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "1",
+                "exemplares"
+              ],
+              "query": [
+                {
+                  "key": "quantidade",
+                  "value": "2"
+                },
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF05",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Locacao, Reserva e Devolucao (RF07-RF10)",
+      "item": [
+        {
+          "name": "Maria aluga O Hobbit (retirada)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "RF07 - O Hobbit tem so 1 exemplar",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 2,\n  \"tipo\": \"RETIRADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Joao tenta alugar O Hobbit (409)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "Sem exemplar disponivel",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 2,\n  \"tipo\": \"RETIRADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Joao entra na fila de reserva",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "RF08",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Minhas reservas (Joao)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Maria tenta renovar (409 - tem fila)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/1/renovacao?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "1",
+                "renovacao"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "RF09",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[OPERADOR] Devolucao da Maria",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/1/devolucao?usuarioId=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "1",
+                "devolucao"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "RF10 - exemplar fica separado para o Joao",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Joao aluga o exemplar separado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 2,\n  \"tipo\": \"RETIRADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Joao renova (sem fila = ok)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/2/renovacao?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "2",
+                "renovacao"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "RF09",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Locacao com envio (precisa de endereco)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 1,\n  \"tipo\": \"ENVIO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[OPERADOR] Retirada presencial",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/presencial?usuarioId=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "presencial"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "RF07 - o operador (usuarioId=2) registra no balcao a retirada para o cliente (clienteId=3, Maria). So OPERADOR/ADMIN.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 3,\n  \"clienteId\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "[OPERADOR] Locacoes ativas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/ativas?usuarioId=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "ativas"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Maria entra na fila do Hobbit (Joao esta com ele)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "RF08",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Maria cancela a reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/2?usuarioId=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "2"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Cancela a reserva 2 (da Maria)",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Financeiro e Notificacoes (RF11-RF12)",
+      "item": [
+        {
+          "name": "[OPERADOR] Registrar pagamento",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locacoes/2/pagamento?usuarioId=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locacoes",
+                "2",
+                "pagamento"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "RF11",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Minhas notificacoes (Joao)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificacoes?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificacoes"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "RF12",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Marcar notificacao como lida",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificacoes/2/lida?usuarioId=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificacoes",
+                "2",
+                "lida"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "A notificacao 2 e o aviso de 'reserva disponivel' do Joao",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "[ADMIN] Rodar verificacao de prazos agora",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificacoes/verificar-prazos?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificacoes",
+                "verificar-prazos"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "RF12 - normalmente roda sozinho todo dia as 8h",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Relatorios (RF13)",
+      "item": [
+        {
+          "name": "Livros mais alugados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/mais-alugados?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "mais-alugados"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Usuarios ativos (30 dias)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/usuarios-ativos?dias=30&usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "usuarios-ativos"
+              ],
+              "query": [
+                {
+                  "key": "dias",
+                  "value": "30"
+                },
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Inadimplencia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/inadimplencia?usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "inadimplencia"
+              ],
+              "query": [
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Movimentacao do acervo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/movimentacao?inicio=2026-12-01&fim=2026-12-31&usuarioId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "movimentacao"
+              ],
+              "query": [
+                {
+                  "key": "inicio",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "fim",
+                  "value": "2026-12-31"
+                },
+                {
+                  "key": "usuarioId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
